@@ -20,6 +20,7 @@
     card:   svg('<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18"/><path d="M6.500 14.500h3"/>'),
     user:   svg('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>'),
     tag:    svg('<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.500" cy="6.500" r="2.500"/><circle cx="17.500" cy="17.500" r="2.500"/>'),
+    panel:  svg('<rect x="3.500" y="4" width="17" height="16" rx="2.500"/><path d="M3.500 9.500h17M9.500 9.500V20"/>'),
     shield: svg('<path d="M12 2.800 4 6v5.500c0 4.700 3.300 8.300 8 9.700 4.700-1.400 8-5 8-9.700V6z"/><path d="m9 12 2.200 2.200L15.500 10"/>'),
     chat:   svg('<path d="M20.500 11.500a7.800 7.800 0 0 1-.8 3.500 8 8 0 0 1-7.200 4.400 7.800 7.800 0 0 1-3.500-.8L3.500 20.500l1.900-5.200a7.800 7.800 0 0 1-.8-3.500 8 8 0 0 1 4.400-7.200 7.800 7.800 0 0 1 3.500-.8h.5a8 8 0 0 1 7.500 7.500z"/>'),
     out:    svg('<path d="M9.500 20.500H6A2 2 0 0 1 4 18.500v-13a2 2 0 0 1 2-2h3.500"/><path d="m16 16.500 4.500-4.500L16 7.500"/><path d="M20.500 12H9.500"/>'),
@@ -44,7 +45,8 @@
     { key: 'history',  label: 'ປະຫວັດເຕີມເງິນ', href: 'topup-history.html', icon: I.card, chev: true },
     { key: 'profile',  label: 'ໂປຣໄຟລ໌',        href: 'profile.html',       icon: I.user, chev: true },
     { key: 'reseller', label: 'ຕົວແທນ',          href: 'reseller.html',      icon: I.tag,  chev: true },
-    { key: 'admin',    label: 'ແອດມິນ',          href: 'admin.html',         icon: I.shield, chev: true, adminOnly: true }
+    { key: 'admin',    label: 'ແອດມິນ',          href: 'admin.html',         icon: I.shield, chev: true, adminOnly: true },
+    { key: 'panelv1',  label: 'ຈັດການແຜງຮ້ານ v1', href: 'admin.html',         icon: I.panel, chev: true, adminOnly: true }
   ];
   var T = {
     title: 'ເມນູຮ້ານຄ້າ', member: 'ສະມາຊິກ', reseller: 'ຕົວແທນ', admin: 'ແອດມິນ',
