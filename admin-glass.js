@@ -236,6 +236,7 @@ if(!RM&&window.MutationObserver)['d2KpiProducts','d2KpiStock','d2KpiTopup','d2Kp
    รอจน admin.js แสดงหน้าแอดมินและผูกการ์ดเสร็จ แล้วสั่งกดการ์ดใบนั้นให้เอง (ครั้งเดียว ไม่เปิดซ้ำตอนรีเฟรช) */
 (function(){'use strict';
  var id=null;try{id=sessionStorage.getItem('adminOpen');sessionStorage.removeItem('adminOpen')}catch(e){}
+ if(!id){var h=location.hash.slice(1);if(/^panel[A-Za-z]+$/.test(h))id=h}
  if(!id||!/^panel[A-Za-z]+$/.test(id))return;
  var tries=0;
  (function wait(){
