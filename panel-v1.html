@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>ຈັດການແຜງຮ້ານ v1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+html,body{margin:0;height:100%;background:#050507;color:#fff;font-family:'Noto Sans Lao',system-ui,sans-serif;overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 38%,rgba(255,30,40,.18),transparent 70%),radial-gradient(120% 80% at 50% 120%,rgba(0,0,0,.85),transparent 60%)}
+.top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 14px;z-index:2}
+.back{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.back svg{width:20px;height:20px}
+h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+#page{position:fixed;inset:0;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="glow"></div>
+<div class="top"><a class="back" href="index.html" aria-label="ກັບຄືນ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></a><h1>ຈັດການແຜງຮ້ານ v1</h1></div>
+<main id="page"><!-- ເນື້ອຫາໃສ່ບ່ອນນີ້ --></main>
+<script>
+/* ແອດມິນເທົ່ານັ້ນ */
+fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(!(d&&d.loggedIn&&d.user&&d.user.isAdmin))location.replace('index.html');
+}).catch(function(){location.replace('index.html')});
+
+/* ພື້ນຫຼັງ 3D: ພື້ນກິດເລື່ອນ + ຮູບຮ່າງ wireframe ລອຍໝຸນ */
+(function(){
+var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),mx=0,my=0,tx=0,ty=0;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+addEventListener('pointermove',function(e){tx=e.clientX/W-.5;ty=e.clientY/H-.5});
+addEventListener('deviceorientation',function(e){if(e.gamma!=null){tx=Math.max(-.5,Math.min(.5,e.gamma/60));ty=Math.max(-.5,Math.min(.5,(e.beta-45)/90))}});
+var cube=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],ce=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+var t=(1+Math.sqrt(5))/2,ico=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]],ie=[];
+for(var i=0;i<12;i++)for(var j=i+1;j<12;j++){var a=ico[i],b=ico[j],d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(Math.abs(d-2)<.01)ie.push([i,j])}
+var objs=[];for(var k=0;k<11;k++){objs.push({v:k%2?cube:ico,e:k%2?ce:ie,x:(Math.random()-.5)*9,y:(Math.random()-.5)*5-.3,z:2+Math.random()*9,s:.35+Math.random()*.6,rx:Math.random()*6,ry:Math.random()*6,sx:(Math.random()-.5)*.012,sy:(Math.random()-.5)*.012,h:k%3?0:350})}
+var gz=0;
+function P(X,Y,Z){var f=H*.9/Z;return[W/2+X*f+tx*-60,H*.46+Y*f+ty*-40]}
+function frame(){
+x.clearRect(0,0,W,H);
+/* ພື້ນກິດ */
+var gy=1.6;x.lineWidth=1;
+for(var i=-14;i<=14;i++){var a=P(i*1.2,gy,.6),b=P(i*1.2,gy,26);x.strokeStyle='rgba(255,40,55,'+(.34-Math.abs(i)*.018)+')';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+for(var z=0;z<26;z++){var zz=((z-gz+26)%26)+.6,p=P(-18,gy,zz),q=P(18,gy,zz);x.strokeStyle='rgba(255,40,55,'+Math.max(0,.4-zz*.014)+')';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}
+/* ຮູບຮ່າງລອຍ */
+objs.sort(function(a,b){return b.z-a.z});
+objs.forEach(function(o){
+ o.rx+=o.sx;o.ry+=o.sy;var cx=Math.cos(o.rx),sx=Math.sin(o.rx),cy=Math.cos(o.ry),sy=Math.sin(o.ry);
+ var pts=o.v.map(function(v){var X=v[0],Y=v[1],Z=v[2],y1=Y*cx-Z*sx,z1=Y*sx+Z*cx,x2=X*cy+z1*sy,z2=-X*sy+z1*cy;
+  var zz=o.z+z2*o.s+Math.sin(performance.now()/1800+o.x)*.0;var yy=o.y+Math.sin(performance.now()/1500+o.x*2)*.25;
+  return P(o.x+x2*o.s,yy+y1*o.s,zz)});
+ var al=Math.max(.12,Math.min(.9,1.15-o.z*.09));
+ x.strokeStyle='hsla('+o.h+',100%,62%,'+al+')';x.lineWidth=1.2;x.shadowColor='rgba(255,40,60,.8)';x.shadowBlur=10;
+ x.beginPath();o.e.forEach(function(e){x.moveTo(pts[e[0]][0],pts[e[0]][1]);x.lineTo(pts[e[1]][0],pts[e[1]][1])});x.stroke();x.shadowBlur=0});
+if(!rm)gz=(gz+.012)%26;
+requestAnimationFrame(frame)}
+frame();
+})();
+</script>
+</body>
+</html>

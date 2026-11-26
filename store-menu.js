@@ -46,7 +46,7 @@
     { key: 'profile',  label: 'ໂປຣໄຟລ໌',        href: 'profile.html',       icon: I.user, chev: true },
     { key: 'reseller', label: 'ຕົວແທນ',          href: 'reseller.html',      icon: I.tag,  chev: true },
     { key: 'admin',    label: 'ແອດມິນ',          href: 'admin.html',         icon: I.shield, chev: true, adminOnly: true },
-    { key: 'panelv1',  label: 'ຈັດການແຜງຮ້ານ v1', href: 'admin.html',         icon: I.panel, chev: true, adminOnly: true }
+    { key: 'panelv1',  label: 'ຈັດການແຜງຮ້ານ v1', href: 'panel-v1.html',        icon: I.panel, chev: true, adminOnly: true }
   ];
   var T = {
     title: 'ເມນູຮ້ານຄ້າ', member: 'ສະມາຊິກ', reseller: 'ຕົວແທນ', admin: 'ແອດມິນ',
@@ -74,6 +74,7 @@
       case 'profile': return 'profile';
       case 'reseller': return 'reseller';
       case 'admin': return 'admin';
+      case 'panel-v1': return 'panelv1';
       default: return null;
     }
   }
